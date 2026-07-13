@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#302b63">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MiGestor">
+  <meta name="description" content="Gestor de contraseñas personal">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <title>Mi Gestor de Contraseñas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <header class="header-brand">🔐 Mi Gestor de Contraseñas</header>
+
+    <nav class="menu">
+      <ul>
+        <li class="has-submenu">
+          <a href="#" data-section="registros">Registros</a>
+          <ul class="submenu">
+            <li><a href="#" data-section="crear-registro">Crear Registro</a></li>
+            <li><a href="#" data-section="modificar-registro">Modificar</a></li>
+            <li><a href="#" data-section="eliminar-registro">Eliminar</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a href="#" data-section="reportes">Reportes</a>
+          <ul class="submenu">
+            <li><a href="#" data-section="reporte-individual">Individual</a></li>
+            <li><a href="#" data-section="reporte-completo">Completo</a></li>
+          </ul>
+        </li>
+        <li><a href="#" data-section="salir">Salir</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+
+      <section id="registros" class="section">
+        <h1>Registros</h1>
+        <p>Gestiona tus registros de usuarios y contraseñas.</p>
+      </section>
+
+      <section id="crear-registro" class="section">
+        <h1>Crear Registro</h1>
+        <form id="form-crear" class="app-form">
+          <div class="form-group">
+            <label for="crear-nombre">Nombre del Registro</label>
+            <input type="text" id="crear-nombre" placeholder="Ej: Correo personal" required>
+          </div>
+          <div class="form-group">
+            <label for="crear-usuario">Usuario</label>
+            <input type="text" id="crear-usuario" placeholder="Ej: miusuario" required>
+          </div>
+          <div class="form-group">
+            <label for="crear-clave">Clave</label>
+            <div class="input-password">
+              <input type="password" id="crear-clave" placeholder="Ej: MiClave123" required>
+              <button type="button" class="btn-eye" data-target="crear-clave">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="crear-nota">Nota</label>
+            <textarea id="crear-nota" rows="3" placeholder="Información adicional..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn-submit">💾 Guardar</button>
+            <button type="reset" class="btn-secondary">🔄 Limpiar</button>
+          </div>
+          <p id="crear-msg" class="form-msg"></p>
+        </form>
+      </section>
+
+      <section id="modificar-registro" class="section">
+        <h1>Modificar Registro</h1>
+        <div class="search-row">
+          <input type="text" id="modificar-buscar" placeholder="Buscar por nombre...">
+          <button id="btn-modificar-buscar" class="btn-search">🔍 Buscar</button>
+        </div>
+        <p id="modificar-buscar-msg" class="form-msg"></p>
+        <form id="form-modificar" class="app-form hidden">
+          <input type="hidden" id="modificar-id">
+          <div class="form-group">
+            <label for="modificar-nombre">Nombre del Registro</label>
+            <input type="text" id="modificar-nombre" placeholder="Nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="modificar-usuario">Usuario</label>
+            <input type="text" id="modificar-usuario" placeholder="Usuario" required>
+          </div>
+          <div class="form-group">
+            <label for="modificar-clave">Clave</label>
+            <div class="input-password">
+              <input type="password" id="modificar-clave" placeholder="Clave" required>
+              <button type="button" class="btn-eye" data-target="modificar-clave">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="modificar-nota">Nota</label>
+            <textarea id="modificar-nota" rows="3" placeholder="Nota..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn-submit">✏️ Actualizar</button>
+            <button type="button" id="btn-modificar-cancelar" class="btn-secondary">Cancelar</button>
+          </div>
+          <p id="modificar-msg" class="form-msg"></p>
+        </form>
+      </section>
+
+      <section id="eliminar-registro" class="section">
+        <h1>Eliminar Registro</h1>
+        <div class="search-row">
+          <input type="text" id="eliminar-buscar" placeholder="Buscar por nombre...">
+          <button id="btn-eliminar-buscar" class="btn-search">🔍 Buscar</button>
+        </div>
+        <p id="eliminar-buscar-msg" class="form-msg"></p>
+        <div id="eliminar-resultado" class="hidden">
+          <div class="card-registro">
+            <p><strong>Nombre:</strong> <span id="elim-nombre"></span></p>
+            <p><strong>Usuario:</strong> <span id="elim-usuario"></span></p>
+            <p><strong>Nota:</strong> <span id="elim-nota"></span></p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-eliminar-confirmar" class="btn-danger">🗑️ Eliminar</button>
+            <button id="btn-eliminar-cancelar" class="btn-secondary">Cancelar</button>
+          </div>
+          <p id="eliminar-msg" class="form-msg"></p>
+        </div>
+      </section>
+
+      <section id="reportes" class="section">
+        <h1>Reportes</h1>
+        <p>Consulta y exporta tus registros.</p>
+      </section>
+
+      <section id="reporte-individual" class="section">
+        <h1>Reporte Individual</h1>
+        <div class="search-row">
+          <input type="text" id="reporte-buscar" placeholder="Buscar por nombre...">
+          <button id="btn-reporte-buscar" class="btn-search">🔍 Buscar</button>
+        </div>
+        <p id="reporte-buscar-msg" class="form-msg"></p>
+        <div id="reporte-individual-resultado" class="hidden">
+          <div class="card-registro">
+            <h3 id="rep-nombre"></h3>
+            <p><strong>Usuario:</strong> <span id="rep-usuario"></span></p>
+            <p><strong>Clave:</strong> <span id="rep-clave" class="clave-visible"></span></p>
+            <p><strong>Nota:</strong> <span id="rep-nota"></span></p>
+            <p><strong>Fecha:</strong> <span id="rep-fecha"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reporte-completo" class="section">
+        <h1>Reporte Completo</h1>
+        <div class="btn-group" style="margin-bottom:16px;">
+          <button id="btn-reporte-exportar" class="btn-submit">📄 Exportar TXT</button>
+          <button id="btn-reporte-pdf" class="btn-submit">📑 Guardar PDF</button>
+          <button id="btn-reporte-print" class="btn-submit">🖨️ Imprimir</button>
+        </div>
+        <div id="reporte-completo-resultado">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Usuario</th>
+                <th>Clave</th>
+                <th>Nota</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="reporte-table-body"></tbody>
+          </table>
+          <p id="reporte-vacio" class="form-msg hidden">No hay registros guardados.</p>
+        </div>
+      </section>
+
+      <section id="salir" class="section">
+        <h1>Salir</h1>
+        <p>Cerrando sesión...</p>
+      </section>
+
+    </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+  </div>
+</body>
+</html>

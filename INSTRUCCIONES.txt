@@ -1,0 +1,48 @@
+# Como Instalar la App en tu Celular
+
+## Opcion 1: PWA (Recomendado - Sin APK)
+
+1. Inicia el servidor: doble clic en `iniciar-servidor.bat`
+2. Abre la URL en Chrome de tu celular
+3. Toca los **3 puntos** (menu) → **Instalar app** o **Agregar a pantalla de inicio**
+4. La app se instalara como una app nativa
+
+## Opcion 2: Generar APK Online (Gratis)
+
+### Paso 1: Subir archivos a GitHub
+1. Crea una cuenta en https://github.com
+2. Crea un repositorio nuevo
+3. Sube todos los archivos de la carpeta `mi-app`
+
+### Paso 2: Generar APK
+1. Ve a https://webintoapp.com
+2. Haz clic en **"Convert web app to APK"**
+3. Pega la URL de tu pagina de GitHub (ej: `https://tuusuario.github.io/repositorio/`)
+4. Ponle nombre: **MiGestor**
+5. Haz clic en **"Make APK"**
+6. Descarga el APK e instalalo en tu celular
+
+### Paso 3: Instalar APK
+1. Transfiere el APK a tu celular
+2. Abre el archivo APK
+3. Si pide permisos, dale "Instalar de fuentes desconocidas"
+4. Listo, la app esta instalada
+
+## Opcion 3: Generar APK con PWABuilder
+
+1. Ve a https://www.pwabuilder.com
+2. Pega la URL de tu app (despues de subir a GitHub)
+3. Haz clic en **"Package for stores"**
+4. Selecciona **Android** → **Download**
+5. Instala el APK en tu celular
+
+## Archivos incluidos
+- index.html - App principal
+- styles.css - Estilos
+- app.js - Logica
+- database.js - Base de datos
+- sw.js - Service worker (offline)
+- manifest.json - Configuracion PWA
+- icon-192.svg / icon-512.svg - Iconos
+- generar-iconos.html - Generador de iconos PNG
+- iniciar-servidor.bat - Servidor local
